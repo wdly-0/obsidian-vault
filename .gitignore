@@ -1,0 +1,22 @@
+# Obsidian local UI/session state
+.obsidian/workspace*.json
+.obsidian/cache/
+.obsidian/workspace-mobile.json
+
+# Obsidian/system trash
+.trash/
+.Trashes/
+
+# Local backups generated outside the vault content
+.codex-backups/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+~$*
+
+# Optional local backup files
+*.bak

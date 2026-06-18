@@ -1,0 +1,73 @@
+*** Begin Patch
+*** Update File: C:/Users/wdlyz/.codex/skills/obsidian-course-notes/SKILL.md
+@@
+ ```mermaid
+ flowchart LR
+-  A[01 章节标题] --> B[概念页 1]
+-  A --> C[概念页 2]
+-  A --> D[概念页 3]
++  A["01 章节标题"] --> B["概念页 1"]
++  A --> C["概念页 2"]
++  A --> D["概念页 3"]
+ ```
+@@
+ ```mermaid
+ flowchart LR
+-  A[输入] --> B[处理]
+-  B --> C[输出]
++  A["输入"] --> B["处理"]
++  B --> C["输出"]
+ ```
+@@
+ - Prefer `flowchart LR` and `flowchart TB`; they render reliably in Obsidian.
+ - Avoid experimental Mermaid types unless the user confirms their Obsidian version supports them.
+ - Keep node labels short.
++- Quote node labels, for example `A["传递函数 G（s）"]`, when labels contain Chinese, spaces, punctuation, slashes, or formulas.
++- Avoid half-width parentheses inside Mermaid node labels such as `G(s)` or `c(t)`; use full-width parentheses like `G（s）`, or remove the formula from the label.
+ - For control/system courses, diagrams should show signal direction, feedback loops, inputs, outputs, and disturbances where relevant.
+ 
+ Good example:
+ 
+ ```mermaid
+ flowchart LR
+-  R[给定量 r(t)] --> C((比较))
+-  C --> E[偏差信号 e(t)]
+-  E --> G[控制器]
+-  G --> P[被控对象]
+-  P --> Y[输出 c(t)]
+-  Y --> M[测量元件]
++  R["给定量 r（t）"] --> C(("比较"))
++  C --> E["偏差信号 e（t）"]
++  E --> G["控制器"]
++  G --> P["被控对象"]
++  P --> Y["输出 c（t）"]
++  Y --> M["测量元件"]
+   M --> C
+-  D[扰动量] --> P
++  D["扰动量"] --> P
+ ```
+ 
++## Math Rules
++
++Use Obsidian-friendly MathJax delimiters.
++
++- Use `$$ ... $$` for display formulas; do not use `\[` and `\]`.
++- Use `$...$` for inline formulas; do not use `\(` and `\)`.
++- Keep formulas outside Mermaid labels when possible. If a formula-like label is needed in Mermaid, quote the label and use full-width parentheses, for example `D["传递函数 G（s）"]`.
++- After editing math-heavy notes, scan for leftover `\[`, `\]`, `\(`, and `\)` and convert them.
++
++Good examples:
++
++```markdown
++$$
++G(s)=\frac{C(s)}{R(s)}
++$$
++
++- $R(s)$：输入 $r(t)$ 的拉氏变换
++- $C(s)$：输出 $c(t)$ 的拉氏变换
++```
++
+ ## Preservation Workflow
+ 
+ 1. Inspect the chapter hub, same-named folder, Markdown files, canvas files, and attachment folders.
+*** End Patch
